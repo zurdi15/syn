@@ -87,7 +87,6 @@ describe("rendering", () => {
     it("renders passkey sign in button", () => {
         renderForm();
         expect(screen.getByText("Sign in with a passkey")).toBeInTheDocument();
-        expect(screen.getByText("or")).toBeInTheDocument();
         expect(screen.getByTestId("passkey-icon")).toBeInTheDocument();
     });
 

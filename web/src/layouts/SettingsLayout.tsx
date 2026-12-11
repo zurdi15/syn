@@ -10,7 +10,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@components/UI/Button";
 import { Separator } from "@components/UI/Separator";
 import { Sheet, SheetContent, SheetTitle } from "@components/UI/Sheet";
-import { EncodedName } from "@constants/constants";
 import {
     IndexRoute,
     SecuritySubRoute,
@@ -32,7 +31,7 @@ const SettingsLayout = function (props: Props) {
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     useEffect(() => {
-        document.title = translate("Settings - {{authelia}}", { authelia: atob(String.fromCodePoint(...EncodedName)) });
+        document.title = `${translate("Settings")} | Syn`;
     }, [translate]);
 
     const drawerWidth = props.drawerWidth ?? defaultDrawerWidth;

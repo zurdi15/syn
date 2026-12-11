@@ -49,6 +49,7 @@
 	"No compatible device found": "No se encontró ningún dispositivo compatible",
 	"No verification token provided": "No se ha recibido el token de verificación",
 	"One-Time Password": "Contraseña de un solo uso (OTP)",
+	"One account for the whole homelab": "Una cuenta para todo el homelab",
 	"Password": "Contraseña",
 	"Password has been reset": "La contraseña ha sido restablecida",
 	"Passwords do not match": "Las contraseñas no coinciden",

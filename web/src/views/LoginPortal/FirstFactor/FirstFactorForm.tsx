@@ -246,14 +246,14 @@ const FirstFactorForm = function (props: Props) {
     );
 
     return (
-        <LoginLayout id="first-factor-stage" title={translate("Sign in")}>
+        <LoginLayout id="first-factor-stage" title={translate("One account for the whole homelab")}>
             <form id={"form-login"} onSubmit={(e) => e.preventDefault()}>
-                <div className="grid grid-cols-1 gap-5">
+                <div className="grid grid-cols-1 gap-4">
                     <div className="w-full">
                         <FloatingInput
                             ref={usernameRef}
                             id="username-textfield"
-                            label={`${translate("Username")} *`}
+                            label={translate("Username")}
                             required
                             value={username}
                             error={usernameError}
@@ -269,7 +269,7 @@ const FirstFactorForm = function (props: Props) {
                         <FloatingInput
                             ref={passwordRef}
                             id="password-textfield"
-                            label={`${translate("Password")} *`}
+                            label={translate("Password")}
                             required
                             disabled={disabled}
                             value={password}
@@ -298,20 +298,32 @@ const FirstFactorForm = function (props: Props) {
                             </Alert>
                         </div>
                     ) : null}
-                    {props.rememberMe ? (
-                        <div className="-my-2 flex w-full flex-row">
-                            <div className="flex flex-grow items-center gap-2">
-                                <Checkbox
-                                    id="remember-checkbox"
-                                    disabled={disabled}
-                                    checked={rememberMe}
-                                    onCheckedChange={handleRememberMeChange}
-                                    onKeyDown={handleRememberMeKeyDown}
-                                />
-                                <Label htmlFor="remember-checkbox" className="text-base">
-                                    {translate("Remember me")}
-                                </Label>
-                            </div>
+                    {props.rememberMe || props.resetPassword ? (
+                        <div className="flex w-full flex-row items-center justify-between gap-2">
+                            {props.rememberMe ? (
+                                <div className="flex items-center gap-2">
+                                    <Checkbox
+                                        id="remember-checkbox"
+                                        disabled={disabled}
+                                        checked={rememberMe}
+                                        onCheckedChange={handleRememberMeChange}
+                                        onKeyDown={handleRememberMeKeyDown}
+                                    />
+                                    <Label htmlFor="remember-checkbox" className="text-sm text-muted-foreground">
+                                        {translate("Remember me")}
+                                    </Label>
+                                </div>
+                            ) : null}
+                            {props.resetPassword ? (
+                                <button
+                                    id="reset-password-button"
+                                    type="button"
+                                    className="ml-auto cursor-pointer text-sm text-primary underline-offset-4 hover:underline"
+                                    onClick={handleResetPasswordClick}
+                                >
+                                    {translate("Reset password?")}
+                                </button>
+                            ) : null}
                         </div>
                     ) : null}
                     <div className="w-full">
@@ -347,18 +359,6 @@ const FirstFactorForm = function (props: Props) {
                                 props.onAuthenticationSuccess(url);
                             }}
                         />
-                    ) : null}
-                    {props.resetPassword ? (
-                        <div className="-my-2 flex w-full flex-row justify-end">
-                            <button
-                                id="reset-password-button"
-                                type="button"
-                                className="cursor-pointer py-[13.5px] text-base text-primary underline-offset-4 hover:underline"
-                                onClick={handleResetPasswordClick}
-                            >
-                                {translate("Reset password?")}
-                            </button>
-                        </div>
                     ) : null}
                 </div>
             </form>

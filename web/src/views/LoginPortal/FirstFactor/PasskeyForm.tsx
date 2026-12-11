@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 
 import PasskeyIcon from "@components/PasskeyIcon";
 import { Button } from "@components/UI/Button";
-import { Separator } from "@components/UI/Separator";
 import { Spinner } from "@components/UI/Spinner";
 import { RedirectionURL, RequestMethod } from "@constants/SearchParams";
 import { useAbortSignal } from "@hooks/Abort";
@@ -134,17 +133,10 @@ const PasskeyForm = function (props: Props) {
     return (
         <Fragment>
             <div className="w-full">
-                <div className="relative flex items-center py-2">
-                    <Separator className="flex-1" />
-                    <span className="px-3 text-sm uppercase text-muted-foreground">{translate("or")}</span>
-                    <Separator className="flex-1" />
-                </div>
-            </div>
-            <div className="w-full">
                 <Button
                     id="passkey-sign-in-button"
-                    variant="default"
-                    className="w-full"
+                    variant="outline"
+                    className="-mt-2 w-full"
                     onClick={handleSignIn}
                     disabled={props.disabled}
                 >

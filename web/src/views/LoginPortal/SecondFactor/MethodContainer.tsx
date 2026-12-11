@@ -107,10 +107,10 @@ function NotRegisteredContainer(props: NotRegisteredContainerProps) {
             <div className="mb-4 flex basis-full justify-center">
                 <InformationIcon />
             </div>
-            <p className="text-[#5858ff]">
+            <p className="text-muted-foreground">
                 {translate("The resource you're attempting to access requires two-factor authentication")}
             </p>
-            <p className="text-[#5858ff]">{infoText}</p>
+            <p className="text-muted-foreground">{infoText}</p>
         </Fragment>
     );
 }

@@ -1,0 +1,78 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Authelia
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* Syn palette: the audhumla `rime` theme mapped onto Authelia's tokens. */
+
+:root:not([data-theme]),
+[data-theme="light"] {
+    --background: oklch(0.982 0.004 215);
+    --foreground: oklch(0.23 0.02 230);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.23 0.02 230);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.23 0.02 230);
+    --primary: oklch(0.5 0.095 215);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.5 0.095 215);
+    --secondary-foreground: oklch(0.99 0 0);
+    --muted: oklch(0.962 0.006 215);
+    --muted-foreground: oklch(0.47 0.02 228);
+    --accent: oklch(0.962 0.006 215);
+    --accent-foreground: oklch(0.23 0.02 230);
+    --destructive: oklch(0.54 0.18 25);
+    --destructive-foreground: oklch(0.99 0 0);
+    --success: oklch(0.52 0.11 160);
+    --success-foreground: oklch(0.99 0 0);
+    --warning: oklch(0.52 0.12 60);
+    --warning-foreground: oklch(0.99 0 0);
+    --info: oklch(0.5 0.12 250);
+    --info-foreground: oklch(0.99 0 0);
+    --border: oklch(0.915 0.008 215);
+    --input: oklch(0.85 0.012 215);
+    --ring: oklch(0.5 0.095 215);
+    --custom-icon: oklch(0.23 0.02 230);
+    --custom-loading-bar: oklch(0.5 0.095 215);
+    --divider: oklch(0.915 0.008 215);
+
+    --radius: 0.5rem;
+
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --background: oklch(0.16 0.012 235);
+    --foreground: oklch(0.94 0.008 220);
+    --card: oklch(0.2 0.014 235);
+    --card-foreground: oklch(0.94 0.008 220);
+    --popover: oklch(0.235 0.015 235);
+    --popover-foreground: oklch(0.94 0.008 220);
+    --primary: oklch(0.8 0.09 210);
+    --primary-foreground: oklch(0.17 0.02 230);
+    --secondary: oklch(0.8 0.09 210);
+    --secondary-foreground: oklch(0.17 0.02 230);
+    --muted: oklch(0.14 0.01 235);
+    --muted-foreground: oklch(0.74 0.015 225);
+    --accent: oklch(0.14 0.01 235);
+    --accent-foreground: oklch(0.94 0.008 220);
+    --destructive: oklch(0.72 0.16 22);
+    --destructive-foreground: oklch(0.17 0.02 230);
+    --success: oklch(0.78 0.12 160);
+    --success-foreground: oklch(0.17 0.02 230);
+    --warning: oklch(0.82 0.13 75);
+    --warning-foreground: oklch(0.17 0.02 230);
+    --info: oklch(0.76 0.1 250);
+    --info-foreground: oklch(0.17 0.02 230);
+    --border: oklch(0.29 0.015 235);
+    --input: oklch(0.37 0.017 235);
+    --ring: oklch(0.8 0.09 210);
+    --custom-icon: oklch(0.94 0.008 220);
+    --custom-loading-bar: oklch(0.8 0.09 210);
+    --divider: oklch(0.29 0.015 235);
+
+    --radius: 0.5rem;
+
+    color-scheme: dark;
+}
