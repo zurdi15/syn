@@ -41,7 +41,7 @@ var (
 	// again costs CPU and generally increases their size.
 	extsCompressible = []string{".css", ".html", ".js", ".json", ".mjs", ".svg", ".txt", ".xml"}
 
-	filesRoot    = []string{"manifest.json", "robots.txt"}
+	filesRoot    = []string{"favicon.svg", "manifest.json", "robots.txt"}
 	filesSwagger = []string{
 		"favicon-16x16.png",
 		"favicon-32x32.png",
