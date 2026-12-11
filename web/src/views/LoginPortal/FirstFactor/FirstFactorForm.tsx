@@ -246,7 +246,7 @@ const FirstFactorForm = function (props: Props) {
     );
 
     return (
-        <LoginLayout id="first-factor-stage" title={translate("One account for the whole homelab")}>
+        <LoginLayout id="first-factor-stage" title={translate("Speak, friend, and enter")}>
             <form id={"form-login"} onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 gap-4">
                     <div className="w-full">
