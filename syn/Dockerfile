@@ -3,7 +3,7 @@
 # official image of the same version.
 ARG AUTHELIA_VERSION=4.39.28
 
-ARG WEB_DIR=web
+ARG WEB_DIR=web-vue
 
 FROM node:24-bookworm AS web
 ARG WEB_DIR
