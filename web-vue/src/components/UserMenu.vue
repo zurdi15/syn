@@ -43,7 +43,7 @@ const items = computed(() => [
     <AuMenu :items="items" :title="t('Account Settings')" align="end">
       <template #trigger>
         <button type="button" class="rounded-full focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none" :aria-label="t('Account Settings')">
-          <AuAvatar :name="name" size="md" />
+          <AuAvatar :name="name" size="lg" />
         </button>
       </template>
     </AuMenu>

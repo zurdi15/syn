@@ -37,7 +37,7 @@ async function submit() {
   } catch {
     failed.value = true
     password.value = ''
-    toast.danger(t('Incorrect username or password'))
+    toast.danger(t('Incorrect username or password'), { id: 'auth' })
   } finally {
     loading.value = false
   }
@@ -48,7 +48,7 @@ async function passkey() {
   try {
     const result = await signInWithPasskey(remember.value, flow())
     if ('failure' in result) {
-      if (result.failure !== 'cancelled') toast.danger(t('There was an issue completing sign in process'))
+      if (result.failure !== 'cancelled') toast.danger(t('There was an issue completing sign in process'), { id: 'auth' })
       return
     }
     if (result.redirect && (await leaveFor(result.redirect))) return

@@ -77,9 +77,9 @@ async function submit() {
     <AuSegmented
       :model-value="methods"
       :items="[
-        { value: 'all', label: t('Show all sign-in options', { ns: 'portal' }) },
-        { value: 'passkey', label: t('Only show the passkey', { ns: 'portal' }) },
-        { value: 'password', label: t('Only show the password', { ns: 'portal' }) },
+        { value: 'all', label: t('All', { ns: 'settings', defaultValue: 'All' }) },
+        { value: 'passkey', label: t('Passkey', { ns: 'settings', defaultValue: 'Passkey' }) },
+        { value: 'password', label: t('Password', { ns: 'settings' }) },
       ]"
       :label="t('Sign-in options', { ns: 'settings' })"
       block

@@ -31,14 +31,14 @@ async function submit(passcode: string) {
   try {
     const reply = await completeTotp(passcode, flow())
     if (reply.limited) {
-      toast.warning(t('You have made too many requests'))
+      toast.warning(t('You have made too many requests'), { id: 'auth' })
       return
     }
     await advance(flow())
   } catch {
     failed.value = true
     code.value = ''
-    toast.danger(t('The One-Time Password might be wrong'))
+    toast.danger(t('The One-Time Password might be wrong'), { id: 'auth' })
   } finally {
     busy.value = false
   }

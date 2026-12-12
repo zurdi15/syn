@@ -28,7 +28,7 @@ async function submit() {
   } catch {
     failed.value = true
     password.value = ''
-    toast.danger(t('Incorrect password'))
+    toast.danger(t('Incorrect password'), { id: 'auth' })
   } finally {
     busy.value = false
   }

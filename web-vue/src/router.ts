@@ -1,3 +1,4 @@
+import { toast } from 'audhumla'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { basePath } from './api/client'
@@ -41,4 +42,8 @@ export const router = createRouter({
     },
     { path: '/:rest(.*)*', redirect: { name: 'login' } },
   ],
+})
+
+router.afterEach((to, from) => {
+  if (to.name !== from.name) toast.dismiss('auth')
 })
