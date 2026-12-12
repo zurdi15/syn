@@ -23,5 +23,5 @@ export default defineConfig({
     },
   },
   server: { port: 3000 },
-  test: { environment: 'jsdom', globals: true, environmentOptions: { jsdom: { url: 'http://localhost/' } } },
+  test: { environment: 'jsdom', globals: true },
 })

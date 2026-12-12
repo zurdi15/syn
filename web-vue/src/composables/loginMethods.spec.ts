@@ -1,9 +1,15 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useLoginMethods } from './loginMethods'
 
 describe('useLoginMethods', () => {
-  beforeEach(() => localStorage.clear())
+  beforeEach(() => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => void store.set(key, value),
+    })
+  })
 
   it('shows everything by default', () => {
     expect(useLoginMethods(true).methods.value).toBe('all')
