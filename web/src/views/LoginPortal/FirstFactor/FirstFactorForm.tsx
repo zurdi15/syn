@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BroadcastChannel } from "broadcast-channel";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,7 @@ import { FloatingInput } from "@components/UI/FloatingInput";
 import { Label } from "@components/UI/Label";
 import { PasswordVisibilityToggle } from "@components/UI/PasswordVisibilityToggle";
 import { Spinner } from "@components/UI/Spinner";
+import { LocalStorageLoginMethods } from "@constants/LocalStorage";
 import { ResetPasswordStep1Route } from "@constants/Routes";
 import { RedirectionURL, RequestMethod } from "@constants/SearchParams";
 import { useNotifications } from "@contexts/NotificationsContext";
@@ -24,6 +25,7 @@ import { usePasswordVisibility } from "@hooks/PasswordVisibility";
 import { useQueryParam } from "@hooks/QueryParam";
 import LoginLayout from "@layouts/LoginLayout";
 import { IsCapsLockModified } from "@services/CapsLock";
+import { getLocalStorage, setLocalStorage } from "@services/LocalStorage";
 import { postFirstFactor } from "@services/Password";
 import PasskeyForm from "@views/LoginPortal/FirstFactor/PasskeyForm";
 
@@ -39,6 +41,18 @@ export interface Props {
     onAuthenticationSuccess: (_redirectURL: string | undefined) => void;
     onChannelStateChange: () => void;
 }
+
+type LoginMethods = "all" | "passkey" | "password";
+
+const readLoginMethods = (passkeyLogin: boolean): LoginMethods => {
+    const stored = getLocalStorage(LocalStorageLoginMethods);
+
+    if (!passkeyLogin) {
+        return "all";
+    }
+
+    return stored === "passkey" || stored === "password" ? stored : "all";
+};
 
 const FirstFactorForm = function (props: Props) {
     const { t: translate } = useTranslation();
@@ -61,6 +75,15 @@ const FirstFactorForm = function (props: Props) {
     const [passwordCapsLockPartial, setPasswordCapsLockPartial] = useState(false);
     const [passwordError, setPasswordError] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [methods, setMethods] = useState<LoginMethods>(() => readLoginMethods(props.passkeyLogin));
+
+    const showPasswordForm = methods !== "passkey";
+    const showPasskey = props.passkeyLogin && methods !== "password";
+
+    const chooseMethods = (next: LoginMethods) => {
+        setMethods(next);
+        setLocalStorage(LocalStorageLoginMethods, next);
+    };
 
     const usernameRef = useRef<HTMLInputElement | null>(null);
     const passwordRef = useRef<HTMLInputElement | null>(null);
@@ -249,56 +272,60 @@ const FirstFactorForm = function (props: Props) {
         <LoginLayout id="first-factor-stage" title={translate("Speak, friend, and enter")}>
             <form id={"form-login"} onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 gap-4">
-                    <div className="w-full">
-                        <FloatingInput
-                            ref={usernameRef}
-                            id="username-textfield"
-                            label={translate("Username")}
-                            required
-                            value={username}
-                            error={usernameError}
-                            disabled={disabled}
-                            onChange={(v) => setUsername(v.target.value)}
-                            onFocus={() => setUsernameError(false)}
-                            autoCapitalize="none"
-                            autoComplete="username"
-                            onKeyDown={handleUsernameKeyDown}
-                        />
-                    </div>
-                    <div className="relative w-full">
-                        <FloatingInput
-                            ref={passwordRef}
-                            id="password-textfield"
-                            label={translate("Password")}
-                            required
-                            disabled={disabled}
-                            value={password}
-                            error={passwordError}
-                            className="pr-10"
-                            onChange={(v) => setPassword(v.target.value)}
-                            onFocus={() => setPasswordError(false)}
-                            type={showPassword ? "text" : "password"}
-                            autoComplete="current-password"
-                            onKeyDown={handlePasswordKeyDown}
-                            onKeyUp={handlePasswordKeyUp}
-                        />
-                        <PasswordVisibilityToggle
-                            label={translate("Toggle password visibility")}
-                            showPassword={showPassword}
-                            {...toggleProps}
-                        />
-                    </div>
-                    {passwordCapsLock ? (
-                        <div className="w-full px-4">
-                            <Alert variant="warning">
-                                <AlertTitle>{translate("Warning")}</AlertTitle>
-                                {passwordCapsLockPartial
-                                    ? translate("The password was partially entered with Caps Lock")
-                                    : translate("The password was entered with Caps Lock")}
-                            </Alert>
-                        </div>
+                    {showPasswordForm ? (
+                        <Fragment>
+                            <div className="w-full">
+                                <FloatingInput
+                                    ref={usernameRef}
+                                    id="username-textfield"
+                                    label={translate("Username")}
+                                    required
+                                    value={username}
+                                    error={usernameError}
+                                    disabled={disabled}
+                                    onChange={(v) => setUsername(v.target.value)}
+                                    onFocus={() => setUsernameError(false)}
+                                    autoCapitalize="none"
+                                    autoComplete="username"
+                                    onKeyDown={handleUsernameKeyDown}
+                                />
+                            </div>
+                            <div className="relative w-full">
+                                <FloatingInput
+                                    ref={passwordRef}
+                                    id="password-textfield"
+                                    label={translate("Password")}
+                                    required
+                                    disabled={disabled}
+                                    value={password}
+                                    error={passwordError}
+                                    className="pr-10"
+                                    onChange={(v) => setPassword(v.target.value)}
+                                    onFocus={() => setPasswordError(false)}
+                                    type={showPassword ? "text" : "password"}
+                                    autoComplete="current-password"
+                                    onKeyDown={handlePasswordKeyDown}
+                                    onKeyUp={handlePasswordKeyUp}
+                                />
+                                <PasswordVisibilityToggle
+                                    label={translate("Toggle password visibility")}
+                                    showPassword={showPassword}
+                                    {...toggleProps}
+                                />
+                            </div>
+                            {passwordCapsLock ? (
+                                <div className="w-full px-4">
+                                    <Alert variant="warning">
+                                        <AlertTitle>{translate("Warning")}</AlertTitle>
+                                        {passwordCapsLockPartial
+                                            ? translate("The password was partially entered with Caps Lock")
+                                            : translate("The password was entered with Caps Lock")}
+                                    </Alert>
+                                </div>
+                            ) : null}
+                        </Fragment>
                     ) : null}
-                    {props.rememberMe || props.resetPassword ? (
+                    {props.rememberMe || (props.resetPassword && showPasswordForm) ? (
                         <div className="flex w-full flex-row items-center justify-between gap-2">
                             {props.rememberMe ? (
                                 <div className="flex items-center gap-2">
@@ -314,7 +341,7 @@ const FirstFactorForm = function (props: Props) {
                                     </Label>
                                 </div>
                             ) : null}
-                            {props.resetPassword ? (
+                            {props.resetPassword && showPasswordForm ? (
                                 <button
                                     id="reset-password-button"
                                     type="button"
@@ -326,23 +353,26 @@ const FirstFactorForm = function (props: Props) {
                             ) : null}
                         </div>
                     ) : null}
-                    <div className="w-full">
-                        <Button
-                            id="sign-in-button"
-                            type="submit"
-                            variant="default"
-                            className="w-full"
-                            disabled={disabled || loading}
-                            onClick={handleSignIn}
-                        >
-                            {translate("Sign in")}
-                            {loading ? <Spinner size={20} className="ml-2 h-5 w-5" /> : null}
-                        </Button>
-                    </div>
-                    {props.passkeyLogin ? (
+                    {showPasswordForm ? (
+                        <div className="w-full">
+                            <Button
+                                id="sign-in-button"
+                                type="submit"
+                                variant="default"
+                                className="w-full"
+                                disabled={disabled || loading}
+                                onClick={handleSignIn}
+                            >
+                                {translate("Sign in")}
+                                {loading ? <Spinner size={20} className="ml-2 h-5 w-5" /> : null}
+                            </Button>
+                        </div>
+                    ) : null}
+                    {showPasskey ? (
                         <PasskeyForm
                             disabled={disabled || loading}
-                            rememberMe={props.rememberMe}
+                            rememberMe={rememberMe}
+                            prominent={!showPasswordForm}
                             onAuthenticationError={(err) => createErrorNotification(err.message)}
                             onAuthenticationStart={() => {
                                 setUsername("");
@@ -359,6 +389,39 @@ const FirstFactorForm = function (props: Props) {
                                 props.onAuthenticationSuccess(url);
                             }}
                         />
+                    ) : null}
+                    {props.passkeyLogin ? (
+                        <div className="flex w-full flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                            {methods === "all" ? (
+                                <Fragment>
+                                    <button
+                                        id="login-only-passkey"
+                                        type="button"
+                                        className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
+                                        onClick={() => chooseMethods("passkey")}
+                                    >
+                                        {translate("Only show the passkey")}
+                                    </button>
+                                    <button
+                                        id="login-only-password"
+                                        type="button"
+                                        className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
+                                        onClick={() => chooseMethods("password")}
+                                    >
+                                        {translate("Only show the password")}
+                                    </button>
+                                </Fragment>
+                            ) : (
+                                <button
+                                    id="login-all-methods"
+                                    type="button"
+                                    className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
+                                    onClick={() => chooseMethods("all")}
+                                >
+                                    {translate("Show all sign-in options")}
+                                </button>
+                            )}
+                        </div>
                     ) : null}
                 </div>
             </form>

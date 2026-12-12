@@ -19,6 +19,7 @@ import { getWebAuthnPasskeyOptions, getWebAuthnResult, postWebAuthnPasskeyRespon
 
 export interface Props {
     disabled: boolean;
+    prominent?: boolean;
     rememberMe: boolean;
 
     onAuthenticationStart: () => void;
@@ -135,8 +136,8 @@ const PasskeyForm = function (props: Props) {
             <div className="w-full">
                 <Button
                     id="passkey-sign-in-button"
-                    variant="outline"
-                    className="-mt-2 w-full"
+                    variant={props.prominent ? "default" : "outline"}
+                    className={props.prominent ? "w-full" : "-mt-2 w-full"}
                     onClick={handleSignIn}
                     disabled={props.disabled}
                 >

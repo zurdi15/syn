@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 export const LocalStorageSecondFactorMethod = "second-factor.method";
+export const LocalStorageLoginMethods = "login.methods";
 export const LocalStoragePrivacyPolicyAccepted = "privacy-policy.accepted";
 export const LocalStorageLanguagePreference = "lang.preference";
 export const LocalStorageLanguageCurrent = "lang.current";
