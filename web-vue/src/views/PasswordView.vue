@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { AuButton, AuField, AuPasswordInput, toast } from 'audhumla'
 import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
-import { getUserInfo, passwordSecondFactor, signOut } from '@/api/auth'
+import { getUserInfo, passwordSecondFactor } from '@/api/auth'
 import PortalCard from '@/components/PortalCard.vue'
 import { useFlow } from '@/composables/flow'
 import { usePortal } from '@/composables/portal'
@@ -11,7 +10,6 @@ import { t } from '@/i18n'
 
 const { flow } = useFlow()
 const { advance, leaveFor } = usePortal()
-const router = useRouter()
 const name = ref('')
 const password = ref('')
 const busy = ref(false)
@@ -36,18 +34,11 @@ async function submit() {
   }
 }
 
-async function logout() {
-  await signOut()
-  await router.replace({ name: 'login' })
-}
 </script>
 
 <template>
   <PortalCard :description="`${t('Hi')} ${name}`">
-    <div class="flex items-center justify-center">
-      <AuButton variant="ghost" size="sm" @click="logout">{{ t('Logout') }}</AuButton>
-    </div>
-    <form class="mt-4 flex flex-col gap-4 border-t border-line pt-6 text-left" @submit.prevent="submit">
+    <form class="flex flex-col gap-4 text-left" @submit.prevent="submit">
       <p class="text-center text-sm text-ink-muted">{{ t('Enter your password to confirm your identity') }}</p>
       <AuField :label="t('Password')" label-inside>
         <AuPasswordInput v-model="password" autocomplete="current-password" autofocus :invalid="failed" />

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { AuButton, AuProgressRing, toast } from 'audhumla'
 import { onMounted, onUnmounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
-import { completeTotp, getUserInfo, signOut } from '@/api/auth'
+import { completeTotp, getUserInfo } from '@/api/auth'
 import OtpInput from '@/components/OtpInput.vue'
 import PortalCard from '@/components/PortalCard.vue'
 import { useFlow } from '@/composables/flow'
@@ -13,7 +12,6 @@ import { t } from '@/i18n'
 const PERIOD = 30
 const { flow } = useFlow()
 const { advance } = usePortal()
-const router = useRouter()
 
 const name = ref('')
 const code = ref('')
@@ -46,18 +44,11 @@ async function submit(passcode: string) {
   }
 }
 
-async function logout() {
-  await signOut()
-  await router.replace({ name: 'login' })
-}
 </script>
 
 <template>
   <PortalCard :description="`${t('Hi')} ${name}`">
-    <div class="flex items-center justify-center">
-      <AuButton variant="ghost" size="sm" @click="logout">{{ t('Logout') }}</AuButton>
-    </div>
-    <div class="mt-4 flex flex-col items-center gap-4 border-t border-line pt-6">
+    <div class="flex flex-col items-center gap-4">
       <h2 class="text-base font-semibold text-ink-strong">{{ t('One-Time Password') }}</h2>
       <AuProgressRing :value="elapsed" :max="PERIOD" :label="t('One-Time Password')" class="size-16 text-accent" />
       <OtpInput v-model="code" :label="t('Enter One-Time Password')" :disabled="busy" :invalid="failed" @complete="submit" />

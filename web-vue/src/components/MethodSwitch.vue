@@ -3,7 +3,7 @@ import { AuButton } from 'audhumla'
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { getConfiguration, getUserInfo, signOut, type Method } from '@/api/auth'
+import { getConfiguration, getUserInfo, type Method } from '@/api/auth'
 import { setPreferredMethod } from '@/api/settings'
 import { t } from '@/i18n'
 
@@ -24,15 +24,10 @@ async function pick(method: Method) {
   await router.replace({ name: routes[method]!, query: router.currentRoute.value.query })
 }
 
-async function logout() {
-  await signOut()
-  await router.replace({ name: 'login' })
-}
 </script>
 
 <template>
-  <div class="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-4">
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
     <AuButton v-for="method in others" :key="method" variant="ghost" size="sm" @click="pick(method)">{{ t(labels[method]) }}</AuButton>
-    <AuButton variant="ghost" size="sm" @click="logout">{{ t('Logout') }}</AuButton>
   </div>
 </template>

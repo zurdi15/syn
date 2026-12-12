@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuChip, AuDialog, AuEmptyState, AuField, AuInput, AuSegmented, AuSelect, confirm, toast } from 'audhumla'
+import { AuButton, AuChip, AuDialog, AuField, AuInput, AuSegmented, AuSelect, confirm, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 
 import { getConfiguration, getUserInfo, type Configuration, type Method, type UserInfo } from '@/api/auth'
@@ -177,7 +177,7 @@ async function removeKey(credential: WebAuthnCredential) {
         <h3 class="text-base font-semibold text-ink-strong">{{ t('One-Time Password', { ns: 'settings' }) }}</h3>
         <AuButton v-if="!totp" variant="secondary" size="sm" @click="beginTotp">{{ t('Add', { ns: 'settings' }) }}</AuButton>
       </div>
-      <AuEmptyState v-if="!totp" :title="t('No One-Time Password registered', { ns: 'settings' })" />
+      <p v-if="!totp" class="text-sm text-ink-muted">{{ t('No One-Time Password registered', { ns: 'settings' }) }}</p>
       <div v-else class="flex items-center justify-between gap-3">
         <div class="min-w-0">
           <p class="font-medium">{{ totp.issuer }}</p>
@@ -193,7 +193,7 @@ async function removeKey(credential: WebAuthnCredential) {
         <h3 class="text-base font-semibold text-ink-strong">{{ t('WebAuthn Credentials', { ns: 'settings' }) }}</h3>
         <AuButton variant="secondary" size="sm" @click="beginKey">{{ t('Add', { ns: 'settings' }) }}</AuButton>
       </div>
-      <AuEmptyState v-if="credentials.length === 0" :title="t('No WebAuthn Credentials registered', { ns: 'settings' })" />
+      <p v-if="credentials.length === 0" class="text-sm text-ink-muted">{{ t('No WebAuthn Credentials registered', { ns: 'settings' }) }}</p>
       <ul v-else class="divide-y divide-line">
         <li v-for="credential in credentials" :key="credential.id" class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
           <div class="min-w-0">
