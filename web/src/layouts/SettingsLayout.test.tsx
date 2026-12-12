@@ -69,7 +69,6 @@ it("renders navigation items", async () => {
         render(<SettingsLayout />);
     });
 
-    expect(screen.getByText("Overview")).toBeInTheDocument();
     expect(screen.getByText("Security")).toBeInTheDocument();
     expect(screen.getByText("Two-Factor Authentication")).toBeInTheDocument();
 });
@@ -97,7 +96,7 @@ it("navigates when a nav item is clicked", async () => {
 it("does not navigate when the selected nav item is clicked", async () => {
     Object.defineProperty(globalThis, "location", {
         configurable: true,
-        value: { pathname: "/settings" },
+        value: { pathname: "/settings/security" },
         writable: true,
     });
 
@@ -106,7 +105,7 @@ it("does not navigate when the selected nav item is clicked", async () => {
     });
 
     await act(async () => {
-        fireEvent.click(screen.getByText("Overview"));
+        fireEvent.click(screen.getByText("Security"));
     });
 
     expect(mockNavigate).not.toHaveBeenCalled();

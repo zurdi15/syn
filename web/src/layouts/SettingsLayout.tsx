@@ -4,7 +4,7 @@
 
 import { ReactNode, useCallback, useEffect } from "react";
 
-import { LayoutDashboard, Shield, ShieldCheck, X } from "lucide-react";
+import { Shield, ShieldCheck, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import SynLogo from "@assets/images/syn.svg?no-inline";
@@ -47,7 +47,10 @@ const SettingsLayout = function (props: Props) {
                         <X className="size-5" />
                     </Button>
                 </div>
-                <nav aria-label={translate("Settings")} className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-3">
+                <nav
+                    aria-label={translate("Settings")}
+                    className="mx-auto flex max-w-3xl gap-1 overflow-x-auto overflow-y-hidden px-3"
+                >
                     {navItems.map((item) => (
                         <TabLink key={item.keyname} {...item} text={translate(item.text)} />
                     ))}
@@ -66,7 +69,6 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-    { icon: <LayoutDashboard className="size-4" />, keyname: "overview", pathname: SettingsRoute, text: "Overview" },
     {
         icon: <Shield className="size-4" />,
         keyname: "security",
