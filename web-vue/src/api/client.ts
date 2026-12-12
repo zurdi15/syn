@@ -47,3 +47,29 @@ export async function get<T>(path: string): Promise<T> {
 export async function post<T = undefined>(path: string, body?: unknown): Promise<T | undefined> {
   return (await call<T>('POST', path, body)).data
 }
+
+export interface Raw<T> {
+  status: number
+  ok: boolean
+  body: (Envelope<T> & { authentication?: boolean; elevation?: boolean; limited?: boolean }) | undefined
+  retryAfter: number
+}
+
+/**
+ * The same call without interpreting the answer, for the places where a status
+ * code is information: 401 and 403 on settings actions, 404 for "none registered".
+ */
+export async function raw<T = undefined>(method: string, path: string, body?: unknown): Promise<Raw<T>> {
+  const response = await fetch(basePath + path, {
+    method,
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: 'same-origin',
+  })
+  return {
+    status: response.status,
+    ok: response.ok,
+    body: await response.json().catch(() => undefined),
+    retryAfter: Number(response.headers.get('retry-after') ?? 0),
+  }
+}

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { AuToaster } from 'audhumla'
+import { AuConfirmHost, AuToaster } from 'audhumla'
 </script>
 
 <template>
   <RouterView />
   <AuToaster />
+  <AuConfirmHost />
 </template>

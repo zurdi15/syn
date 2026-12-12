@@ -2,7 +2,7 @@ import { useRouter } from 'vue-router'
 
 import { getConfiguration, getState, getUserInfo, isSafeRedirection, type Flow } from '@/api/auth'
 
-const secondFactorRoutes = { totp: 'totp' } as const
+const secondFactorRoutes = { totp: 'totp', webauthn: 'webauthn' } as const
 
 /**
  * Decides where the person goes next from what Authelia knows about the session:
