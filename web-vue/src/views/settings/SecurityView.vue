@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuPasswordInput, toast } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuPasswordInput, AuSegmented, toast } from 'audhumla'
 import { onMounted, ref } from 'vue'
 
 import { getConfiguration, getState, getUserInfo, type UserInfo } from '@/api/auth'
 import { changePassword } from '@/api/settings'
 import PasswordFields from '@/components/PasswordFields.vue'
 import { ensureElevated } from '@/composables/elevation'
+import { useLoginMethods, type LoginMethods } from '@/composables/loginMethods'
 import { t } from '@/i18n'
 
+const passkeysEnabled = document.body.dataset.passkeylogin === 'true'
+const { methods, choose } = useLoginMethods(passkeysEnabled)
 const info = ref<UserInfo>()
 const username = ref('')
 const changeAllowed = ref(true)
@@ -67,6 +70,21 @@ async function submit() {
         <AuButton variant="secondary" size="sm" @click="begin">{{ t('Change Password', { ns: 'settings' }) }}</AuButton>
       </div>
     </dl>
+  </section>
+  <section v-if="passkeysEnabled" class="mt-4 rounded-card border border-line bg-surface p-4 sm:p-6">
+    <h3 class="text-base font-semibold text-ink-strong">{{ t('Sign-in options', { ns: 'settings' }) }}</h3>
+    <p class="mb-4 mt-1 text-sm text-ink-muted">{{ t('Choose what the login screen shows on this device', { ns: 'settings' }) }}</p>
+    <AuSegmented
+      :model-value="methods"
+      :items="[
+        { value: 'all', label: t('Show all sign-in options', { ns: 'portal' }) },
+        { value: 'passkey', label: t('Only show the passkey', { ns: 'portal' }) },
+        { value: 'password', label: t('Only show the password', { ns: 'portal' }) },
+      ]"
+      :label="t('Sign-in options', { ns: 'settings' })"
+      block
+      @update:model-value="choose($event as LoginMethods)"
+    />
   </section>
   <AuDialog v-model:open="open" :title="t('Change Password', { ns: 'settings' })">
     <form class="flex flex-col gap-4" @submit.prevent="submit">

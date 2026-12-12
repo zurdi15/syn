@@ -81,12 +81,8 @@ async function passkey() {
       <AuButton v-if="passkeysEnabled && methods !== 'password'" type="button" :variant="methods === 'passkey' ? 'primary' : 'secondary'" size="lg" block :disabled="loading" @click="passkey">
         {{ t('Sign in with a passkey') }}
       </AuButton>
-      <div v-if="passkeysEnabled" class="flex flex-wrap justify-center gap-x-4 text-xs text-ink-muted">
-        <template v-if="methods === 'all'">
-          <button type="button" class="hover:text-ink hover:underline" @click="choose('passkey')">{{ t('Only show the passkey') }}</button>
-          <button type="button" class="hover:text-ink hover:underline" @click="choose('password')">{{ t('Only show the password') }}</button>
-        </template>
-        <button v-else type="button" class="hover:text-ink hover:underline" @click="choose('all')">{{ t('Show all sign-in options') }}</button>
+      <div v-if="methods !== 'all'" class="flex justify-center text-xs text-ink-muted">
+        <button type="button" class="hover:text-ink hover:underline" @click="choose('all')">{{ t('Show all sign-in options') }}</button>
       </div>
     </form>
   </PortalCard>
