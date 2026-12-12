@@ -88,8 +88,7 @@ it("renders register link and calls onRegisterClick when clicked", () => {
     expect(onRegisterClick).toHaveBeenCalledTimes(1);
 });
 
-it("renders manage devices link and calls onRegisterClick when clicked", () => {
-    const onRegisterClick = vi.fn();
+it("offers no manage devices link once a device is registered", () => {
     render(
         <MethodContainer
             id="test"
@@ -98,15 +97,14 @@ it("renders manage devices link and calls onRegisterClick when clicked", () => {
             registered={true}
             explanation=""
             state={State.METHOD}
-            onRegisterClick={onRegisterClick}
+            onRegisterClick={vi.fn()}
         >
             <div />
         </MethodContainer>,
     );
-    const link = screen.getByText("Manage devices");
-    expect(link).toBeInTheDocument();
-    fireEvent.click(link);
-    expect(onRegisterClick).toHaveBeenCalledTimes(1);
+
+    expect(screen.queryByText("Manage devices")).not.toBeInTheDocument();
+    expect(document.getElementById("register-link")).not.toBeInTheDocument();
 });
 
 it("renders push notification not registered state without self enrollment", () => {
@@ -237,7 +235,7 @@ it("offers no manage devices message for a registered push notification method",
         </MethodContainer>,
     );
 
-    expect(document.getElementById("register-link")).toBeEmptyDOMElement();
+    expect(document.getElementById("register-link")).not.toBeInTheDocument();
     expect(screen.queryByText("Manage devices")).not.toBeInTheDocument();
 });
 

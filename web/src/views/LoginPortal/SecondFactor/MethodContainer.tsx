@@ -31,12 +31,7 @@ export interface Props {
 const DefaultMethodContainer = function (props: Props) {
     const { t: translate } = useTranslation();
 
-    let registerMessage;
-    if (props.registered) {
-        registerMessage = props.title === translate("Push Notification") ? "" : translate("Manage devices");
-    } else {
-        registerMessage = translate("Register device");
-    }
+    const registerMessage = props.registered ? "" : translate("Register device");
 
     let container: ReactNode;
     let stateClass: string = "";
@@ -72,8 +67,9 @@ const DefaultMethodContainer = function (props: Props) {
                     {translate("Select a Device")}
                 </button>
             ) : null}
-            {(props.onRegisterClick && props.title !== "Push Notification") ||
-            (props.onRegisterClick && props.title === "Push Notification" && props.duoSelfEnrollment) ? (
+            {!props.registered &&
+            ((props.onRegisterClick && props.title !== "Push Notification") ||
+                (props.onRegisterClick && props.title === "Push Notification" && props.duoSelfEnrollment)) ? (
                 <button
                     id={"register-link"}
                     className="text-base text-primary underline-offset-4 hover:underline"

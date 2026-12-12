@@ -681,53 +681,48 @@ describe("login methods preference", () => {
         localStorage.clear();
     });
 
-    it("shows both ways in by default", () => {
+    it("shows both ways in, and no way to hide one, by default", () => {
         renderForm({ passkeyLogin: true });
 
         expect(screen.getByLabelText(/Username/)).toBeInTheDocument();
         expect(screen.getByTestId("passkey-form")).toBeInTheDocument();
+        expect(screen.queryByText("Show all sign-in options")).not.toBeInTheDocument();
     });
 
-    it("hides the password form when only the passkey is chosen, and remembers it", () => {
-        const { unmount } = renderForm({ passkeyLogin: true, rememberMe: true });
-
-        fireEvent.click(screen.getByText("Only show the passkey"));
+    it("shows only the passkey when the device is set to it", () => {
+        localStorage.setItem("login.methods", "passkey");
+        renderForm({ passkeyLogin: true, rememberMe: true });
 
         expect(screen.queryByLabelText(/Username/)).not.toBeInTheDocument();
         expect(screen.queryByText("Sign in")).not.toBeInTheDocument();
         expect(screen.getByTestId("passkey-form")).toBeInTheDocument();
         expect(screen.getByText("Remember me")).toBeInTheDocument();
-
-        unmount();
-        renderForm({ passkeyLogin: true });
-
-        expect(screen.queryByLabelText(/Username/)).not.toBeInTheDocument();
     });
 
-    it("hides the passkey when only the password is chosen", () => {
+    it("shows only the password when the device is set to it", () => {
+        localStorage.setItem("login.methods", "password");
         renderForm({ passkeyLogin: true });
-
-        fireEvent.click(screen.getByText("Only show the password"));
 
         expect(screen.getByLabelText(/Username/)).toBeInTheDocument();
         expect(screen.queryByTestId("passkey-form")).not.toBeInTheDocument();
     });
 
     it("brings every option back with one click", () => {
+        localStorage.setItem("login.methods", "passkey");
         renderForm({ passkeyLogin: true });
 
-        fireEvent.click(screen.getByText("Only show the passkey"));
         fireEvent.click(screen.getByText("Show all sign-in options"));
 
         expect(screen.getByLabelText(/Username/)).toBeInTheDocument();
         expect(screen.getByTestId("passkey-form")).toBeInTheDocument();
+        expect(localStorage.getItem("login.methods")).toBe("all");
     });
 
-    it("offers no choice, and ignores a stored one, when passkeys are off", () => {
+    it("ignores a stored choice when passkeys are off", () => {
         localStorage.setItem("login.methods", "passkey");
         renderForm({ passkeyLogin: false });
 
         expect(screen.getByLabelText(/Username/)).toBeInTheDocument();
-        expect(screen.queryByText("Only show the passkey")).not.toBeInTheDocument();
+        expect(screen.queryByText("Show all sign-in options")).not.toBeInTheDocument();
     });
 });

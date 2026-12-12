@@ -15,7 +15,6 @@ import { FloatingInput } from "@components/UI/FloatingInput";
 import { Label } from "@components/UI/Label";
 import { PasswordVisibilityToggle } from "@components/UI/PasswordVisibilityToggle";
 import { Spinner } from "@components/UI/Spinner";
-import { LocalStorageLoginMethods } from "@constants/LocalStorage";
 import { ResetPasswordStep1Route } from "@constants/Routes";
 import { RedirectionURL, RequestMethod } from "@constants/SearchParams";
 import { useNotifications } from "@contexts/NotificationsContext";
@@ -25,7 +24,7 @@ import { usePasswordVisibility } from "@hooks/PasswordVisibility";
 import { useQueryParam } from "@hooks/QueryParam";
 import LoginLayout from "@layouts/LoginLayout";
 import { IsCapsLockModified } from "@services/CapsLock";
-import { getLocalStorage, setLocalStorage } from "@services/LocalStorage";
+import { LoginMethods, readLoginMethods, writeLoginMethods } from "@services/LoginMethods";
 import { postFirstFactor } from "@services/Password";
 import PasskeyForm from "@views/LoginPortal/FirstFactor/PasskeyForm";
 
@@ -41,18 +40,6 @@ export interface Props {
     onAuthenticationSuccess: (_redirectURL: string | undefined) => void;
     onChannelStateChange: () => void;
 }
-
-type LoginMethods = "all" | "passkey" | "password";
-
-const readLoginMethods = (passkeyLogin: boolean): LoginMethods => {
-    const stored = getLocalStorage(LocalStorageLoginMethods);
-
-    if (!passkeyLogin) {
-        return "all";
-    }
-
-    return stored === "passkey" || stored === "password" ? stored : "all";
-};
 
 const FirstFactorForm = function (props: Props) {
     const { t: translate } = useTranslation();
@@ -82,7 +69,7 @@ const FirstFactorForm = function (props: Props) {
 
     const chooseMethods = (next: LoginMethods) => {
         setMethods(next);
-        setLocalStorage(LocalStorageLoginMethods, next);
+        writeLoginMethods(next);
     };
 
     const usernameRef = useRef<HTMLInputElement | null>(null);
@@ -390,37 +377,16 @@ const FirstFactorForm = function (props: Props) {
                             }}
                         />
                     ) : null}
-                    {props.passkeyLogin ? (
-                        <div className="flex w-full flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                            {methods === "all" ? (
-                                <Fragment>
-                                    <button
-                                        id="login-only-passkey"
-                                        type="button"
-                                        className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
-                                        onClick={() => chooseMethods("passkey")}
-                                    >
-                                        {translate("Only show the passkey")}
-                                    </button>
-                                    <button
-                                        id="login-only-password"
-                                        type="button"
-                                        className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
-                                        onClick={() => chooseMethods("password")}
-                                    >
-                                        {translate("Only show the password")}
-                                    </button>
-                                </Fragment>
-                            ) : (
-                                <button
-                                    id="login-all-methods"
-                                    type="button"
-                                    className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
-                                    onClick={() => chooseMethods("all")}
-                                >
-                                    {translate("Show all sign-in options")}
-                                </button>
-                            )}
+                    {methods !== "all" ? (
+                        <div className="flex w-full justify-center text-xs text-muted-foreground">
+                            <button
+                                id="login-all-methods"
+                                type="button"
+                                className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
+                                onClick={() => chooseMethods("all")}
+                            >
+                                {translate("Show all sign-in options")}
+                            </button>
                         </div>
                     ) : null}
                 </div>

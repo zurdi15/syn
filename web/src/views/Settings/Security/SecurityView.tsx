@@ -7,12 +7,16 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/UI/Button";
+import { Label } from "@components/UI/Label";
+import { RadioGroup, RadioGroupItem } from "@components/UI/RadioGroup";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/UI/Tooltip";
 import { useNotifications } from "@contexts/NotificationsContext";
 import { useConfiguration } from "@hooks/Configuration";
 import { useUserInfoGET } from "@hooks/UserInfo";
 import { Configuration } from "@models/Configuration";
+import { LoginMethods, readLoginMethods, writeLoginMethods } from "@services/LoginMethods";
 import { UserSessionElevation, getUserSessionElevation } from "@services/UserSessionElevation";
+import { getPasskeyLogin } from "@utils/Configuration";
 import IdentityVerificationDialog from "@views/Settings/Common/IdentityVerificationDialog";
 import SecondFactorDialog from "@views/Settings/Common/SecondFactorDialog";
 import ChangePasswordDialog from "@views/Settings/Security/ChangePasswordDialog";
@@ -59,6 +63,15 @@ const SettingsView = function () {
     const [dialogPWChangeOpen, setDialogPWChangeOpen] = useState(false);
     const [dialogPWChangeOpening, setDialogPWChangeOpening] = useState(false);
     const [configuration, fetchConfiguration, , fetchConfigurationError] = useConfiguration();
+    const passkeyLogin = getPasskeyLogin();
+    const [loginMethods, setLoginMethods] = useState<LoginMethods>(() => readLoginMethods(passkeyLogin));
+
+    const handleLoginMethodsChange = (value: string) => {
+        const next = value as LoginMethods;
+
+        setLoginMethods(next);
+        writeLoginMethods(next);
+    };
 
     const handleResetStateOpening = () => {
         setDialogSFOpening(false);
@@ -236,6 +249,30 @@ const SettingsView = function () {
                         />
                     </div>
                 </section>
+                {passkeyLogin ? (
+                    <section className="rounded-xl border bg-card p-4 text-card-foreground shadow-sm sm:p-6">
+                        <h3 className="text-base font-semibold">{translate("Sign-in options")}</h3>
+                        <p className="mb-4 mt-1 text-sm text-muted-foreground">
+                            {translate("Choose what the login screen shows on this device")}
+                        </p>
+                        <RadioGroup value={loginMethods} onValueChange={handleLoginMethodsChange}>
+                            {(
+                                [
+                                    ["all", "Show all sign-in options"],
+                                    ["passkey", "Only show the passkey"],
+                                    ["password", "Only show the password"],
+                                ] as const
+                            ).map(([value, label]) => (
+                                <div key={value} className="flex items-center gap-3">
+                                    <RadioGroupItem value={value} id={`login-methods-${value}`} />
+                                    <Label htmlFor={`login-methods-${value}`}>
+                                        {translate(label, { ns: "portal" })}
+                                    </Label>
+                                </div>
+                            ))}
+                        </RadioGroup>
+                    </section>
+                ) : null}
             </div>
         </Fragment>
     );

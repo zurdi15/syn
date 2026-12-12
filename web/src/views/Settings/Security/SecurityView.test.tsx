@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     createSuccessNotification: vi.fn(),
     fetchConfiguration: vi.fn(),
     fetchUserInfo: vi.fn(),
+    passkeyLogin: false,
     userInfo: { display_name: "John Doe", emails: ["john@example.com"], groups: [] } as any,
     userInfoError: null as Error | null,
 }));
@@ -98,6 +99,32 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.restoreAllMocks();
+});
+
+vi.mock("@utils/Configuration", () => ({
+    getPasskeyLogin: () => mocks.passkeyLogin,
+}));
+
+describe("sign-in options", () => {
+    afterEach(() => {
+        localStorage.clear();
+    });
+
+    it("is hidden while passkey login is off", () => {
+        mocks.passkeyLogin = false;
+        render(<SecurityView />);
+
+        expect(screen.queryByText("Sign-in options")).not.toBeInTheDocument();
+    });
+
+    it("stores the choice for this device", () => {
+        mocks.passkeyLogin = true;
+        render(<SecurityView />);
+
+        fireEvent.click(document.getElementById("login-methods-passkey") as HTMLElement);
+
+        expect(localStorage.getItem("login.methods")).toBe("passkey");
+    });
 });
 
 describe("rendering", () => {
