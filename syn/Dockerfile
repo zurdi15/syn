@@ -3,12 +3,15 @@
 # official image of the same version.
 ARG AUTHELIA_VERSION=4.39.28
 
+ARG WEB_DIR=web
+
 FROM node:24-bookworm AS web
-WORKDIR /src/web
+ARG WEB_DIR
+WORKDIR /src/${WEB_DIR}
 RUN npm install --global pnpm@12
-COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml ./
+COPY ${WEB_DIR}/package.json ${WEB_DIR}/pnpm-lock.yaml ${WEB_DIR}/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
-COPY web ./
+COPY ${WEB_DIR} ./
 RUN pnpm build
 
 FROM golang:1.27.1-bookworm AS build

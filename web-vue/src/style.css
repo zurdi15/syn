@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import 'audhumla/tailwind.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'audhumla/motion.css';
+@import 'audhumla/themes/rime.css';
+
+@theme static {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --default-font-family: var(--font-sans);
+}
