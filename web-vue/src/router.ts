@@ -7,6 +7,7 @@ import ConsentView from './views/ConsentView.vue'
 import DeviceView from './views/DeviceView.vue'
 import LoginView from './views/LoginView.vue'
 import LogoutView from './views/LogoutView.vue'
+import PasswordView from './views/PasswordView.vue'
 import ResetFinishView from './views/ResetFinishView.vue'
 import ResetStartView from './views/ResetStartView.vue'
 import RevokeView from './views/RevokeView.vue'
@@ -17,6 +18,7 @@ export const router = createRouter({
   history: createWebHistory(basePath || '/'),
   routes: [
     { path: '/', name: 'login', component: LoginView },
+    { path: '/2fa/password', name: 'password', component: PasswordView },
     { path: '/2fa/one-time-password', name: 'totp', component: TotpView },
     { path: '/2fa/webauthn', name: 'webauthn', component: WebAuthnView },
     { path: '/authenticated', name: 'authenticated', component: AuthenticatedView },

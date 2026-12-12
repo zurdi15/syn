@@ -32,6 +32,11 @@ export function usePortal() {
       return
     }
 
+    if (!state.factor_knowledge) {
+      await router.replace({ name: 'password', query: router.currentRoute.value.query })
+      return
+    }
+
     const method = info.method in secondFactorRoutes ? secondFactorRoutes[info.method as keyof typeof secondFactorRoutes] : 'totp'
     await router.replace({ name: method, query: router.currentRoute.value.query })
   }
