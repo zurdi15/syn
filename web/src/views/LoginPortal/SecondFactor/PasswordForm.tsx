@@ -112,7 +112,7 @@ const PasswordForm = function (props: Props) {
     return (
         <form id={"form-password"} onSubmit={(e) => e.preventDefault()}>
             <div className="grid grid-cols-1 gap-4">
-                <div className="w-full">
+                <div className="flex w-full flex-col gap-1.5 text-left">
                     <Label htmlFor="password-textfield">{translate("Password")} *</Label>
                     <div className="relative">
                         <Input

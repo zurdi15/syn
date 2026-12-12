@@ -36,23 +36,23 @@ const CredentialItem = function (props: Props) {
 
     return (
         <Card id={props.id} className="p-0">
-            <div className="p-6">
+            <div className="p-3 sm:p-4">
                 <div className="flex items-center h-full w-full">
                     <div className="shrink-0 mr-2 md:mr-4 xl:mr-6">{props.icon}</div>
                     <div className="flex-1 min-w-0">
                         <div className="flex flex-col">
-                            <div className="flex flex-row items-center">
+                            <div className="flex flex-row flex-wrap items-baseline gap-x-2">
                                 <span id={`${props.id}-description`} className="font-bold inline">
                                     {props.description}
                                 </span>
                                 {props.qualifier != "" ? (
-                                    <span className="hidden sm:inline text-sm px-4">{props.qualifier}</span>
+                                    <span className="text-xs text-muted-foreground">{props.qualifier}</span>
                                 ) : null}
                             </div>
-                            <span className="hidden sm:block text-xs text-muted-foreground">
+                            <span className="text-xs text-muted-foreground">
                                 {`${translate("Added")} ${timeSinceAdded}`}
                             </span>
-                            <span className="hidden sm:block text-xs text-muted-foreground">
+                            <span className="text-xs text-muted-foreground">
                                 {props.last_used_at === undefined
                                     ? translate("Never used")
                                     : `${translate("Last Used")} ${timeSinceLastUsed}`}

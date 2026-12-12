@@ -25,7 +25,13 @@ export interface Props {
 const MethodSelectionDialog = function (props: Props) {
     const { t: translate } = useTranslation();
     const pieChartIcon = (
-        <TimerIcon width={32} height={32} period={15} color="var(--primary)" backgroundColor={"white"} />
+        <TimerIcon
+            width={28}
+            height={28}
+            period={15}
+            color="var(--primary-foreground)"
+            backgroundColor="var(--primary)"
+        />
     );
 
     return (
@@ -35,9 +41,9 @@ const MethodSelectionDialog = function (props: Props) {
                 if (!open) props.onClose();
             }}
         >
-            <DialogContent className="sm:max-w-xl text-center" showCloseButton={false}>
-                <DialogTitle className="sr-only">{translate("Methods")}</DialogTitle>
-                <div className="grid grid-cols-1 justify-center gap-3" id="methods-dialog">
+            <DialogContent className="sm:max-w-md" showCloseButton={false}>
+                <DialogTitle>{translate("Methods")}</DialogTitle>
+                <div className="grid grid-cols-1 gap-2" id="methods-dialog">
                     {props.methods.has(SecondFactorMethod.TOTP) ? (
                         <MethodItem
                             id="one-time-password-option"
@@ -50,7 +56,7 @@ const MethodSelectionDialog = function (props: Props) {
                         <MethodItem
                             id="webauthn-option"
                             method={translate("Security Key - WebAuthn")}
-                            icon={<FingerTouchIcon size={32} />}
+                            icon={<FingerTouchIcon size={28} />}
                             onClick={() => props.onClick(SecondFactorMethod.WebAuthn)}
                         />
                     ) : null}
@@ -58,13 +64,13 @@ const MethodSelectionDialog = function (props: Props) {
                         <MethodItem
                             id="push-notification-option"
                             method={translate("Push Notification")}
-                            icon={<PushNotificationIcon width={32} height={32} />}
+                            icon={<PushNotificationIcon width={28} height={28} />}
                             onClick={() => props.onClick(SecondFactorMethod.MobilePush)}
                         />
                     ) : null}
                 </div>
                 <DialogFooter>
-                    <Button variant="default" onClick={props.onClose}>
+                    <Button variant="outline" onClick={props.onClose}>
                         {translate("Close")}
                     </Button>
                 </DialogFooter>
@@ -84,11 +90,15 @@ interface MethodItemProps {
 function MethodItem(props: MethodItemProps) {
     return (
         <div className="method-option w-full" id={props.id}>
-            <Button className="block h-auto w-full py-8 [&_svg]:!size-auto" variant="default" onClick={props.onClick}>
-                <div className="mb-2 flex justify-center fill-white">{props.icon}</div>
-                <div>
-                    <p className="text-sm">{props.method}</p>
-                </div>
+            <Button
+                className="h-auto w-full justify-start gap-4 px-4 py-3 text-left [&_svg]:!size-auto"
+                variant="outline"
+                onClick={props.onClick}
+            >
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary/10 fill-primary text-primary">
+                    {props.icon}
+                </span>
+                <span className="text-sm font-medium">{props.method}</span>
             </Button>
         </div>
     );

@@ -41,16 +41,18 @@ const OTPDial = function (props: Props) {
             <span
                 id="otp-input"
                 className={cn(
-                    "mt-4 inline-block",
-                    "[&_input]:mx-1 [&_input]:box-border [&_input]:size-10 [&_input]:rounded-[5px] [&_input]:border [&_input]:border-black/30 [&_input]:text-center [&_input]:text-lg",
+                    "mt-4 block",
+                    "[&_input]:box-border [&_input]:size-11 [&_input]:min-w-0 [&_input]:rounded-md [&_input]:border [&_input]:border-input [&_input]:bg-muted [&_input]:text-center [&_input]:text-lg [&_input]:outline-none [&_input]:transition-colors",
+                    "[&_input:focus]:border-primary [&_input:focus]:ring-2 [&_input:focus]:ring-primary/30",
                     "[&_input:disabled]:cursor-not-allowed [&_input:disabled]:opacity-50",
-                    props.state === State.Failure && "[&_input]:border-[rgba(255,2,2,0.95)]",
+                    props.state === State.Failure && "[&_input]:border-destructive [&_input:focus]:ring-destructive/30",
                 )}
             >
                 <label htmlFor={fieldId} className="sr-only">
                     {translate("Enter One-Time Password")}
                 </label>
                 <OTPField.Root
+                    className="flex justify-center gap-2"
                     id={fieldId}
                     length={props.digits}
                     value={props.passcode}
@@ -84,7 +86,13 @@ function Icon(props: IconProps) {
             {props.state === State.Success ? (
                 <SuccessIcon />
             ) : (
-                <TimerIcon backgroundColor="#000" color="#FFFFFF" width={64} height={64} period={props.period} />
+                <TimerIcon
+                    backgroundColor="var(--primary)"
+                    color="var(--primary-foreground)"
+                    width={64}
+                    height={64}
+                    period={props.period}
+                />
             )}
         </Fragment>
     );

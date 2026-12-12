@@ -7,7 +7,6 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/UI/Button";
-import { Card } from "@components/UI/Card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@components/UI/Tooltip";
 import { useNotifications } from "@contexts/NotificationsContext";
 import { useConfiguration } from "@hooks/Configuration";
@@ -29,7 +28,7 @@ const PasswordChangeButton = ({ configuration, handleChangePassword, translate }
         <Button
             id="change-password-button"
             variant="default"
-            className="p-2 w-full"
+            className="w-full sm:w-auto"
             onClick={handleChangePassword}
             disabled={!configuration || configuration.password_change_disabled}
         >
@@ -204,42 +203,39 @@ const SettingsView = function () {
                 }}
             />
 
-            <div className="flex items-start justify-center h-screen pt-16">
-                <Card className="flex items-center justify-center h-auto">
-                    <div className="flex flex-col gap-4 m-4 w-full">
-                        <div className="p-2 md:p-6">
-                            <div className="border border-muted-foreground/50 rounded mb-2 p-2.5 w-full">
-                                <p>
-                                    {translate("Name")}: {userInfo?.display_name || ""}
-                                </p>
-                            </div>
-                            <div className="border border-muted-foreground/50 rounded mb-2 p-2.5 w-full">
-                                <div className="flex items-center">
-                                    <p className="mr-2">{translate("Email")}:</p>
-                                    <p>{userInfo?.emails?.[0] || ""}</p>
-                                </div>
-                                {userInfo?.emails && userInfo.emails.length > 1 && (
-                                    <ul className="p-0 pl-8 w-full">
-                                        {" "}
-                                        {userInfo.emails.slice(1).map((email: string) => (
-                                            <li key={email} className="py-0">
-                                                <p>{email}</p>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                            <div className="border border-muted-foreground/50 rounded mb-2 p-2.5">
-                                <p>{translate("Password")}: ●●●●●●●●</p>
-                            </div>
-                            <PasswordChangeButton
-                                configuration={configuration}
-                                translate={translate}
-                                handleChangePassword={handleChangePassword}
-                            />
+            <div className="flex flex-col gap-4">
+                <h2 className="text-xl font-semibold">{translate("Security")}</h2>
+                <section className="rounded-xl border bg-card p-4 text-card-foreground shadow-sm sm:p-6">
+                    <dl className="divide-y">
+                        <div className="flex flex-col gap-0.5 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:gap-4">
+                            <dt className="text-sm text-muted-foreground sm:w-32 sm:shrink-0">{translate("Name")}</dt>
+                            <dd className="font-medium">{userInfo?.display_name || ""}</dd>
                         </div>
+                        <div className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+                            <dt className="text-sm text-muted-foreground sm:w-32 sm:shrink-0">{translate("Email")}</dt>
+                            <dd className="flex min-w-0 flex-col font-medium">
+                                {(userInfo?.emails ?? [""]).map((email: string) => (
+                                    <span key={email} className="break-all">
+                                        {email}
+                                    </span>
+                                ))}
+                            </dd>
+                        </div>
+                        <div className="flex flex-col gap-0.5 py-3 last:pb-0 sm:flex-row sm:items-baseline sm:gap-4">
+                            <dt className="text-sm text-muted-foreground sm:w-32 sm:shrink-0">
+                                {translate("Password")}
+                            </dt>
+                            <dd className="font-medium tracking-widest">●●●●●●●●</dd>
+                        </div>
+                    </dl>
+                    <div className="mt-5">
+                        <PasswordChangeButton
+                            configuration={configuration}
+                            translate={translate}
+                            handleChangePassword={handleChangePassword}
+                        />
                     </div>
-                </Card>
+                </section>
             </div>
         </Fragment>
     );

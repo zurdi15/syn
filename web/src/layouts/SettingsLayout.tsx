@@ -2,14 +2,13 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { ReactNode, SyntheticEvent, useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect } from "react";
 
-import { LayoutDashboard, Menu, Shield, ShieldCheck, X } from "lucide-react";
+import { LayoutDashboard, Shield, ShieldCheck, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import SynLogo from "@assets/images/syn.svg?no-inline";
 import { Button } from "@components/UI/Button";
-import { Separator } from "@components/UI/Separator";
-import { Sheet, SheetContent, SheetTitle } from "@components/UI/Sheet";
 import {
     IndexRoute,
     SecuritySubRoute,
@@ -21,71 +20,40 @@ import { cn } from "@utils/Styles";
 
 export interface Props {
     children?: ReactNode;
-    drawerWidth?: number;
 }
 
-const defaultDrawerWidth = 240;
-
+/** The settings area: a header with the section tabs, and the section itself below it. */
 const SettingsLayout = function (props: Props) {
     const { t: translate } = useTranslation("settings");
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    const navigate = useRouterNavigate();
 
     useEffect(() => {
         document.title = `${translate("Settings")} | Syn`;
     }, [translate]);
 
-    const drawerWidth = props.drawerWidth ?? defaultDrawerWidth;
-
-    const handleToggleDrawer = (event: SyntheticEvent) => {
-        if (
-            event.nativeEvent instanceof KeyboardEvent &&
-            event.nativeEvent.type === "keydown" &&
-            (event.nativeEvent.key === "Tab" || event.nativeEvent.key === "Shift")
-        ) {
-            return;
-        }
-
-        setDrawerOpen((state) => !state);
-    };
-
     return (
-        <div className="flex">
-            <nav className="fixed top-0 z-50 w-full bg-primary text-primary-foreground">
-                <div className="flex items-center px-4 py-3">
+        <div className="min-h-dvh">
+            <header className="sticky top-0 z-40 border-b bg-card text-card-foreground">
+                <div className="mx-auto flex h-14 max-w-3xl items-center gap-3 px-4">
+                    <img src={SynLogo} alt="" className="size-8" />
+                    <h1 className="grow text-base font-semibold">{translate("Settings")}</h1>
                     <Button
-                        id="settings-menu"
+                        id="settings-menu-close"
                         variant="ghost"
                         size="icon"
-                        aria-label="open drawer"
-                        onClick={handleToggleDrawer}
-                        className="mr-4 text-primary-foreground hover:bg-primary-foreground/10"
+                        aria-label={translate("Close")}
+                        onClick={() => navigate(IndexRoute)}
                     >
-                        <Menu className="size-6" />
+                        <X className="size-5" />
                     </Button>
-                    <h6 className={cn("grow text-lg font-medium", drawerOpen && "hidden")}>{translate("Settings")}</h6>
                 </div>
-            </nav>
-            <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-                <SheetContent side="left" className="p-0" style={{ width: drawerWidth }}>
-                    <div className="text-center">
-                        <SheetTitle className="my-4 text-lg font-medium">{translate("Settings")}</SheetTitle>
-                        <Separator />
-                        <ul className="list-none p-0">
-                            {navItems.map((item) => (
-                                <DrawerNavItem
-                                    key={item.keyname}
-                                    keyname={item.keyname}
-                                    text={translate(item.text)}
-                                    pathname={item.pathname}
-                                    icon={item.icon}
-                                    onNavigate={() => setDrawerOpen(false)}
-                                />
-                            ))}
-                        </ul>
-                    </div>
-                </SheetContent>
-            </Sheet>
-            <main className="grow p-0 pt-14 sm:p-6 sm:pt-20">{props.children}</main>
+                <nav aria-label={translate("Settings")} className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-3">
+                    {navItems.map((item) => (
+                        <TabLink key={item.keyname} {...item} text={translate(item.text)} />
+                    ))}
+                </nav>
+            </header>
+            <main className="mx-auto w-full max-w-3xl p-4 sm:p-6">{props.children}</main>
         </div>
     );
 };
@@ -94,64 +62,49 @@ interface NavItem {
     keyname: string;
     text: string;
     pathname: string;
-    icon?: ReactNode;
+    icon: ReactNode;
 }
 
 const navItems: NavItem[] = [
+    { icon: <LayoutDashboard className="size-4" />, keyname: "overview", pathname: SettingsRoute, text: "Overview" },
     {
-        icon: <LayoutDashboard className="size-5 text-primary" />,
-        keyname: "overview",
-        pathname: SettingsRoute,
-        text: "Overview",
-    },
-    {
-        icon: <Shield className="size-5 text-primary" />,
+        icon: <Shield className="size-4" />,
         keyname: "security",
         pathname: `${SettingsRoute}${SecuritySubRoute}`,
         text: "Security",
     },
     {
-        icon: <ShieldCheck className="size-5 text-primary" />,
+        icon: <ShieldCheck className="size-4" />,
         keyname: "twofactor",
         pathname: `${SettingsRoute}${SettingsTwoFactorAuthenticationSubRoute}`,
         text: "Two-Factor Authentication",
     },
-    { icon: <X className="size-5 text-destructive" />, keyname: "close", pathname: IndexRoute, text: "Close" },
 ];
 
-interface DrawerNavItemProps extends NavItem {
-    onNavigate: () => void;
-}
-
-const DrawerNavItem = function (props: DrawerNavItemProps) {
+const TabLink = function (props: NavItem) {
     const selected =
         globalThis.location.pathname === props.pathname || globalThis.location.pathname === props.pathname + "/";
     const navigate = useRouterNavigate();
 
     const handleOnClick = useCallback(() => {
-        props.onNavigate();
-
-        if (selected) {
-            return;
+        if (!selected) {
+            navigate(props.pathname);
         }
-
-        navigate(props.pathname);
-    }, [navigate, props, selected]);
+    }, [navigate, props.pathname, selected]);
 
     return (
-        <li>
-            <button
-                id={`settings-menu-${props.keyname}`}
-                onClick={handleOnClick}
-                className={cn(
-                    "flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent",
-                    selected && "bg-accent font-medium",
-                )}
-            >
-                {props.icon ? <span className="shrink-0">{props.icon}</span> : null}
-                <span>{props.text}</span>
-            </button>
-        </li>
+        <button
+            id={`settings-menu-${props.keyname}`}
+            aria-current={selected ? "page" : undefined}
+            onClick={handleOnClick}
+            className={cn(
+                "-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground",
+                selected && "border-primary font-medium text-foreground",
+            )}
+        >
+            <span className="hidden sm:block">{props.icon}</span>
+            <span>{props.text}</span>
+        </button>
     );
 };
 

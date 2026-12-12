@@ -145,7 +145,7 @@ const WebAuthnCredentialInformationDialog = function (props: Props) {
                     {props.credential ? (
                         <Fragment>
                             <CopyButton
-                                variant={"default"}
+                                variant={"outline"}
                                 tooltip={translate("Click to copy the {{value}}", { value: "KID" })}
                                 value={props.credential.kid.toString()}
                                 fullWidth={false}
@@ -154,7 +154,7 @@ const WebAuthnCredentialInformationDialog = function (props: Props) {
                                 {translate("KID")}
                             </CopyButton>
                             <CopyButton
-                                variant={"default"}
+                                variant={"outline"}
                                 tooltip={translate("Click to copy the {{value}}", { value: translate("Public Key") })}
                                 value={props.credential.public_key.toString()}
                                 fullWidth={false}
@@ -181,8 +181,8 @@ interface PropertyTextProps {
 function PropertyText(props: PropertyTextProps) {
     return (
         <div className="col-span-12">
-            <span className="font-bold">{`${props.name}: `}</span>
-            <span>{props.value}</span>
+            <span className="text-muted-foreground">{`${props.name}: `}</span>
+            <span className="font-medium">{props.value}</span>
         </div>
     );
 }

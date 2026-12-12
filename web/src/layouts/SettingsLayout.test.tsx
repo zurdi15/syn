@@ -31,13 +31,25 @@ beforeEach(() => {
     mockNavigate.mockReset();
 });
 
-it("renders with settings title and menu button", async () => {
+it("renders with the settings title and a close button", async () => {
     await act(async () => {
         render(<SettingsLayout />);
     });
 
-    expect(screen.getByLabelText("open drawer")).toBeInTheDocument();
+    expect(screen.getByLabelText("Close")).toBeInTheDocument();
     expect(screen.getAllByText("Settings").length).toBeGreaterThanOrEqual(1);
+});
+
+it("returns to the portal when closed", async () => {
+    await act(async () => {
+        render(<SettingsLayout />);
+    });
+
+    await act(async () => {
+        fireEvent.click(screen.getByLabelText("Close"));
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith("/");
 });
 
 it("renders children", async () => {
@@ -57,14 +69,9 @@ it("renders navigation items", async () => {
         render(<SettingsLayout />);
     });
 
-    await act(async () => {
-        fireEvent.click(screen.getByLabelText("open drawer"));
-    });
-
     expect(screen.getByText("Overview")).toBeInTheDocument();
     expect(screen.getByText("Security")).toBeInTheDocument();
     expect(screen.getByText("Two-Factor Authentication")).toBeInTheDocument();
-    expect(screen.getAllByText("Close").length).toBeGreaterThanOrEqual(1);
 });
 
 it("sets the document title", async () => {
@@ -78,10 +85,6 @@ it("sets the document title", async () => {
 it("navigates when a nav item is clicked", async () => {
     await act(async () => {
         render(<SettingsLayout />);
-    });
-
-    await act(async () => {
-        fireEvent.click(screen.getByLabelText("open drawer"));
     });
 
     await act(async () => {
@@ -100,10 +103,6 @@ it("does not navigate when the selected nav item is clicked", async () => {
 
     await act(async () => {
         render(<SettingsLayout />);
-    });
-
-    await act(async () => {
-        fireEvent.click(screen.getByLabelText("open drawer"));
     });
 
     await act(async () => {

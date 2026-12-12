@@ -217,12 +217,16 @@ const OneTimePasswordPanel = function (props: Props) {
                     props.handleRefreshState();
                 }}
             />
-            <Card id={"one-time-password-panel"} data-loading={props.config === undefined ? "true" : "false"}>
+            <Card
+                id={"one-time-password-panel"}
+                className="gap-0 py-2"
+                data-loading={props.config === undefined ? "true" : "false"}
+            >
                 <CardContent className="grid grid-cols-12 gap-4 p-4">
-                    <div className="col-span-12">
-                        <h5 className="text-xl font-semibold">{translate("One-Time Password")}</h5>
+                    <div className="col-span-8 self-center">
+                        <h5 className="text-base font-semibold">{translate("One-Time Password")}</h5>
                     </div>
-                    <div className="col-span-12">
+                    <div className="col-span-4 flex justify-end">
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger
@@ -269,7 +273,7 @@ const OneTimePasswordPanel = function (props: Props) {
                             </p>
                         </div>
                     ) : (
-                        <div className="col-span-12 md:col-span-6 xl:col-span-3">
+                        <div className="col-span-12">
                             <OneTimePasswordConfiguration
                                 config={props.config}
                                 handleInformation={handleInformation}

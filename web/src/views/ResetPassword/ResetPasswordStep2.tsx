@@ -151,7 +151,7 @@ const ResetPasswordStep2 = function () {
         <MinimalLayout title={translate("Enter new password")} id="reset-password-step2-stage">
             <div id={"form-reset-password"}>
                 <div className="my-4 grid grid-cols-1 gap-4">
-                    <div className="w-full">
+                    <div className="flex w-full flex-col gap-1.5 text-left">
                         <Label htmlFor="password1-textfield">{translate("New password")}</Label>
                         <div className="relative">
                             <Input
@@ -174,7 +174,7 @@ const ResetPasswordStep2 = function () {
                             <PasswordMeter value={password1} policy={pPolicy} />
                         )}
                     </div>
-                    <div className="w-full">
+                    <div className="flex w-full flex-col gap-1.5 text-left">
                         <Label htmlFor="password2-textfield">{translate("Repeat new password")}</Label>
                         <Input
                             id="password2-textfield"
@@ -208,7 +208,7 @@ const ResetPasswordStep2 = function () {
                         <div className="w-full">
                             <Button
                                 id="cancel-button"
-                                variant="default"
+                                variant="outline"
                                 name="password2"
                                 onClick={handleCancelClick}
                                 className="w-full"

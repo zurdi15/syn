@@ -100,11 +100,11 @@ const SecondFactorForm = function (props: Props) {
                 />
             ) : null}
             <div className="flex flex-col items-center justify-center">
-                <div className="w-full">
+                <div className="flex w-full items-center justify-center gap-1">
                     <LogoutButton />
-                    {flowPresent ? " | " : null}
+                    {flowPresent ? <span aria-hidden="true" className="h-4 w-px bg-border" /> : null}
                     {flowPresent ? <SwitchUserButton /> : null}
-                    {showMethods ? " | " : null}
+                    {showMethods ? <span aria-hidden="true" className="h-4 w-px bg-border" /> : null}
                     {showMethods ? (
                         <Button
                             id={"methods-button"}
@@ -117,7 +117,7 @@ const SecondFactorForm = function (props: Props) {
                         </Button>
                     ) : null}
                 </div>
-                <div className="my-4 min-w-[300px] rounded-[10px] border border-border p-8">
+                <div className="mt-4 w-full border-t border-border pt-6">
                     <Routes>
                         <Route
                             path={SecondFactorPasswordSubRoute}

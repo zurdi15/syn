@@ -140,19 +140,20 @@ const PasswordMeter = function (props: Props) {
     }, [props, translate]);
 
     const progressColor = isZXCVBN
-        ? ["#D32F2F", "#FF5722", "#FFEB3B", "#AFB42B", "#62D32F"]
-        : ["#D32F2F", "#FF5722", "#FFEB3B", "#62D32F"];
+        ? ["var(--destructive)", "var(--destructive)", "var(--warning)", "var(--success)", "var(--success)"]
+        : ["var(--destructive)", "var(--destructive)", "var(--warning)", "var(--success)"];
 
     return (
         <div className="w-full">
-            <div
-                className="mt-0.5 transition-[width] duration-500 ease-linear"
-                style={{
-                    backgroundColor: progressColor[passwordScore],
-                    height: "5px",
-                    width: `${passwordScore * (100 / maxScore)}%`,
-                }}
-            />
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted">
+                <div
+                    className="h-full rounded-full transition-[width] duration-500 ease-linear"
+                    style={{
+                        backgroundColor: progressColor[passwordScore],
+                        width: `${passwordScore * (100 / maxScore)}%`,
+                    }}
+                />
+            </div>
             {(feedbackTitle !== "" || feedback !== "") && (
                 <Alert variant="default">
                     {feedbackTitle !== "" && (

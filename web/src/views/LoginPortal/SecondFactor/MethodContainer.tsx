@@ -57,7 +57,7 @@ const DefaultMethodContainer = function (props: Props) {
 
     return (
         <div id={props.id}>
-            <h6 className="text-xl font-medium">{props.title}</h6>
+            <h6 className="text-base font-semibold">{props.title}</h6>
             <div id={"2fa-container"} className={`${stateClass} h-[200px]`}>
                 <div className="flex h-full w-full flex-wrap content-center items-center justify-center">
                     {container}
@@ -124,7 +124,7 @@ function MethodContainer(props: MethodContainerProps) {
     return (
         <Fragment>
             <div className="mb-4">{props.children}</div>
-            <p>{props.explanation}</p>
+            <p className="text-sm text-muted-foreground">{props.explanation}</p>
         </Fragment>
     );
 }

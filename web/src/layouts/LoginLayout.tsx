@@ -57,7 +57,7 @@ const LoginLayout = function (props: Props) {
                         </div>
                     ) : null}
                     {props.subtitle ? (
-                        <div className="w-full">
+                        <div className="mt-2 w-full [&>*]:text-base [&>*]:font-semibold">
                             <TypographyWithTooltip
                                 variant="h6"
                                 value={props.subtitle}

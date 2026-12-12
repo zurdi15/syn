@@ -24,14 +24,14 @@ const Brand = function () {
                 href={atob(String.fromCodePoint(...EncodedURL))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#9e9e9e] text-[0.7rem] whitespace-nowrap hover:underline"
+                className="text-muted-foreground text-[0.7rem] whitespace-nowrap hover:underline"
             >
                 {translate("Powered by {{authelia}}", { authelia: atob(String.fromCodePoint(...EncodedName)) })}
             </a>
             {privacyEnabled ? (
                 <Fragment>
                     <Separator orientation="vertical" className="h-4" />
-                    <PrivacyPolicyLink className="text-[#9e9e9e] text-[0.7rem] whitespace-nowrap hover:underline" />
+                    <PrivacyPolicyLink className="text-muted-foreground text-[0.7rem] whitespace-nowrap hover:underline" />
                 </Fragment>
             ) : null}
         </div>

@@ -50,10 +50,12 @@ function DialogContent({
             <DialogPrimitive.Popup
                 data-slot="dialog-content"
                 className={cn(
-                    "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-background p-6 shadow-lg outline-none sm:max-w-lg",
-                    "transition-[opacity,transform] duration-150",
-                    "data-[starting-style]:scale-95 data-[starting-style]:opacity-0",
-                    "data-[ending-style]:scale-95 data-[ending-style]:opacity-0",
+                    "fixed inset-x-0 bottom-0 z-50 grid max-h-[92dvh] w-full gap-4 overflow-y-auto rounded-t-xl border bg-card p-6 text-card-foreground shadow-lg outline-none",
+                    "sm:inset-x-auto sm:top-[50%] sm:bottom-auto sm:left-[50%] sm:max-h-[85dvh] sm:max-w-lg sm:translate-x-[-50%] sm:translate-y-[-50%] sm:rounded-xl",
+                    "transition-[opacity,transform] duration-300 ease-out sm:duration-150",
+                    "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+                    "max-sm:data-[starting-style]:translate-y-full max-sm:data-[ending-style]:translate-y-full",
+                    "sm:data-[starting-style]:scale-95 sm:data-[ending-style]:scale-95",
                     className,
                 )}
                 {...props}

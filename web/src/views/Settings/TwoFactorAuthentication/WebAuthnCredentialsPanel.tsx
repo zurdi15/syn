@@ -269,12 +269,16 @@ const WebAuthnCredentialsPanel = function (props: Props) {
                     props.handleRefreshState();
                 }}
             />
-            <Card id={"webauthn-credentials-panel"} data-loading={props.credentials === undefined ? "true" : "false"}>
+            <Card
+                id={"webauthn-credentials-panel"}
+                className="gap-0 py-2"
+                data-loading={props.credentials === undefined ? "true" : "false"}
+            >
                 <CardContent className="grid grid-cols-12 gap-4 p-4">
-                    <div className="col-span-12">
-                        <h5 className="text-xl font-semibold">{translate("WebAuthn Credentials")}</h5>
+                    <div className="col-span-8 self-center">
+                        <h5 className="text-base font-semibold">{translate("WebAuthn Credentials")}</h5>
                     </div>
-                    <div className="col-span-12 md:col-span-2 xs:col-span-4">
+                    <div className="col-span-4 flex justify-end">
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger

@@ -131,6 +131,7 @@ const TwoFactorAuthenticationView = function () {
 
     return (
         <div className="grid grid-cols-1 gap-4">
+            <h2 className="text-xl font-semibold">{translate("Two-Factor Authentication")}</h2>
             {renderSecondFactorDisabled() ? (
                 <div className="w-full flex justify-center items-center">
                     <Card>

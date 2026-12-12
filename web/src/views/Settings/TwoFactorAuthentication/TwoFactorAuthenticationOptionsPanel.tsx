@@ -98,10 +98,10 @@ const TwoFactorAuthenticationOptionsPanel = function (props: Props) {
     return (
         <Fragment>
             {!props.config || !hasMethods ? undefined : (
-                <Card>
-                    <CardContent className="p-4 space-y-4">
+                <Card className="gap-0 py-2">
+                    <CardContent className="space-y-4 p-4">
                         <div className="w-full">
-                            <h5 className="text-xl font-semibold">{translate("Options")}</h5>
+                            <h5 className="text-base font-semibold">{translate("Options")}</h5>
                         </div>
                         <div className="w-full">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">

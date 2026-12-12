@@ -95,7 +95,7 @@ const ResetPasswordStep1 = function () {
         <MinimalLayout title={translate("Reset password")} id="reset-password-step1-stage">
             <div id={"form-reset-password-username"}>
                 <div className="my-4 grid grid-cols-1 gap-4">
-                    <div className="w-full">
+                    <div className="flex w-full flex-col gap-1.5 text-left">
                         <Label htmlFor="username-textfield">{translate("Username")}</Label>
                         <Input
                             id="username-textfield"
@@ -132,7 +132,7 @@ const ResetPasswordStep1 = function () {
                         <div className="w-full">
                             <Button
                                 id="cancel-button"
-                                variant="default"
+                                variant="outline"
                                 disabled={loading}
                                 className="w-full"
                                 onClick={handleCancelClick}
