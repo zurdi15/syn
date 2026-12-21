@@ -23,6 +23,15 @@ This is an unofficial fork, not affiliated with or endorsed by the Authelia proj
 - **Everything Authelia does** — OpenID Connect provider, passkeys, two-factor and access rules, unchanged.
 - **A small diff** — `web/src/themes/syn.css` (palette), `web/src/components/SynCard.tsx` (the card every screen is drawn in), layouts, first-factor form, inputs, buttons, favicon, tab titles and one translation key.
 
+## Screenshots
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%"><img src="syn/readme/portal-dark.png" alt="Sign-in portal in dark mode" /><br /><sub>Dark</sub></td>
+    <td align="center" width="50%"><img src="syn/readme/portal-light.png" alt="Sign-in portal in light mode" /><br /><sub>Light</sub></td>
+  </tr>
+</table>
+
 ## Quick start
 
 Use it wherever you would use the official image of the same version:
