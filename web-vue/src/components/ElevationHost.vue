@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { AuButton, AuDialog, AuField, AuInput, AuPasswordInput, toast } from 'audhumla'
+import { AuButton, AuDialog, AuField, AuInput, AuOtpInput, AuPasswordInput, toast } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 
 import { getUserInfo, passwordSecondFactor, type UserInfo } from '@/api/auth'
 import { generateElevation, verifyElevation } from '@/api/settings'
 import { signInWithSecurityKey } from '@/api/auth'
-import OtpInput from '@/components/OtpInput.vue'
 import { completeTotp } from '@/api/auth'
 import { pendingElevation } from '@/composables/elevation'
 import { t } from '@/i18n'
@@ -31,7 +30,13 @@ const needsSecondFactor = computed(() => {
 watch(pendingElevation, async (pending) => {
   if (!pending) return
   password.value = totp.value = code.value = ''
-  info.value = await getUserInfo()
+  try {
+    info.value = await getUserInfo()
+  } catch {
+    // Without knowing what the person can prove there is no step to show.
+    toast.danger(t('Failed to confirm your identity'))
+    return pending.resolve(false)
+  }
   if (!pending.elevation.factor_knowledge) step.value = 'password'
   else if (needsSecondFactor.value) step.value = 'method'
   else await startCode()
@@ -71,6 +76,8 @@ async function submitCode() {
   try {
     if (await verifyElevation(code.value)) pendingElevation.value?.resolve(true)
     else toast.danger(t('The One-Time Code is incorrect'))
+  } catch {
+    toast.danger(t('Failed to confirm your identity'))
   } finally {
     busy.value = false
   }
@@ -91,7 +98,7 @@ async function submitCode() {
       <AuButton v-if="pendingElevation?.elevation.can_skip_second_factor" variant="secondary" block @click="startCode">{{ t('Email One-Time Code') }}</AuButton>
     </div>
     <div v-else-if="step === 'totp'" class="flex flex-col items-center gap-4">
-      <OtpInput v-model="totp" :label="t('Enter One-Time Password')" :disabled="busy" @complete="submitTotp" />
+      <AuOtpInput v-model="totp" :label="t('Enter One-Time Password')" autofocus :disabled="busy" @complete="submitTotp" />
     </div>
     <form v-else class="flex flex-col gap-4" @submit.prevent="submitCode">
       <p class="text-sm text-ink-muted">{{ t('A One-Time Code has been sent to your email') }}</p>

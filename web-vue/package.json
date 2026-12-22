@@ -11,9 +11,10 @@
   "dependencies": {
     "@fontsource-variable/inter": "5.3.1",
     "@simplewebauthn/browser": "14.0.0",
-    "audhumla": "0.26.1",
+    "audhumla": "0.41.1",
     "i18next": "^25.0.0",
     "i18next-http-backend": "^3.0.0",
+    "uqr": "0.1.3",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0"
   },

@@ -68,8 +68,8 @@ export const getTotpOptional = async (): Promise<TotpConfig | null> => {
   return reply.body.data ?? null
 }
 export const getTotpOptions = () => get<TotpOptions>('/api/secondfactor/totp/register')
-export const startTotpRegistration = (algorithm: string, length: number, period: number) =>
-  post<{ base32_secret: string; otpauth_url: string }>('/api/secondfactor/totp/register', { algorithm, length, period })
+export const startTotpRegistration = async (algorithm: string, length: number, period: number) =>
+  (await call<{ base32_secret: string; otpauth_url: string }>('PUT', '/api/secondfactor/totp/register', { algorithm, length, period })).data
 export const finishTotpRegistration = (passcode: string) => post('/api/secondfactor/totp/register', { token: passcode })
 export const cancelTotpRegistration = () => call('DELETE', '/api/secondfactor/totp/register')
 export const deleteTotp = () => raw('DELETE', '/api/secondfactor/totp')

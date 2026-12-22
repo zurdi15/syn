@@ -12,7 +12,11 @@ RUN npm install --global pnpm@12
 COPY ${WEB_DIR}/package.json ${WEB_DIR}/pnpm-lock.yaml ${WEB_DIR}/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY ${WEB_DIR} ./
-RUN pnpm build
+# The routes the tests check the portal's calls against.
+COPY internal/server/handlers.go /src/internal/server/
+COPY internal/oidc/const.go /src/internal/oidc/
+# The portal is the way into everything else: no image without its tests.
+RUN pnpm test && pnpm build
 
 FROM golang:1.27.1-bookworm AS build
 ARG AUTHELIA_VERSION

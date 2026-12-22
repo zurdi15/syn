@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuAvatar, AuMenu } from 'audhumla'
+import { AuAccountMenu } from 'audhumla'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -39,13 +39,5 @@ const items = computed(() => [
 </script>
 
 <template>
-  <div v-if="!hidden" class="fixed top-3 right-3 z-20">
-    <AuMenu :items="items" :title="t('Account Settings')" align="end">
-      <template #trigger>
-        <button type="button" class="rounded-full focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none" :aria-label="t('Account Settings')">
-          <AuAvatar :name="name" size="lg" />
-        </button>
-      </template>
-    </AuMenu>
-  </div>
+  <AuAccountMenu v-if="!hidden" class="fixed top-3 right-3 z-nav" :name="name" :items="items" :label="t('Account Settings')" />
 </template>

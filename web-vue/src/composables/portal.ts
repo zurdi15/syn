@@ -2,6 +2,8 @@ import { useRouter } from 'vue-router'
 
 import { getConfiguration, getState, getUserInfo, isSafeRedirection, type Flow } from '@/api/auth'
 
+import { leave } from './leave'
+
 const secondFactorRoutes = { totp: 'totp', webauthn: 'webauthn' } as const
 
 /**
@@ -13,7 +15,7 @@ export function usePortal() {
 
   async function leaveFor(target: string): Promise<boolean> {
     if (!(await isSafeRedirection(target))) return false
-    window.location.href = target
+    leave(target)
     return true
   }
 

@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { AuButton, AuProgressRing, toast } from 'audhumla'
+import { AuButton, AuOtpInput, AuProgressRing, toast } from 'audhumla'
 import { onMounted, onUnmounted, ref } from 'vue'
 
 import { completeTotp, getUserInfo } from '@/api/auth'
-import OtpInput from '@/components/OtpInput.vue'
 import PortalCard from '@/components/PortalCard.vue'
 import { useFlow } from '@/composables/flow'
 import { usePortal } from '@/composables/portal'
@@ -51,7 +50,7 @@ async function submit(passcode: string) {
     <div class="flex flex-col items-center gap-4">
       <h2 class="text-base font-semibold text-ink-strong">{{ t('One-Time Password') }}</h2>
       <AuProgressRing :value="elapsed" :max="PERIOD" :label="t('One-Time Password')" class="size-16 text-accent" />
-      <OtpInput v-model="code" :label="t('Enter One-Time Password')" :disabled="busy" :invalid="failed" @complete="submit" />
+      <AuOtpInput v-model="code" :label="t('Enter One-Time Password')" autofocus :disabled="busy" :invalid="failed" @complete="submit" />
       <p class="text-sm text-ink-muted">{{ t('Enter One-Time Password') }}</p>
     </div>
   </PortalCard>

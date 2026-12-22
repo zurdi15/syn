@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuButton, AuChip, AuDialog, AuField, AuInput, AuSegmented, AuSelect, confirm, toast } from 'audhumla'
+import { AuButton, AuChip, AuDialog, AuField, AuInput, AuOtpInput, AuSegmented, AuSelect, confirm, toast } from 'audhumla'
 import { computed, onMounted, ref } from 'vue'
 
 import { getConfiguration, getUserInfo, type Configuration, type Method, type UserInfo } from '@/api/auth'
@@ -19,7 +19,7 @@ import {
   type TotpOptions,
   type WebAuthnCredential,
 } from '@/api/settings'
-import OtpInput from '@/components/OtpInput.vue'
+import QrCode from '@/components/QrCode.vue'
 import { ensureElevated } from '@/composables/elevation'
 import { t } from '@/i18n'
 
@@ -222,12 +222,13 @@ async function removeKey(credential: WebAuthnCredential) {
     </div>
     <div v-else-if="totpStep === 'secret' && secret" class="flex flex-col items-center gap-4 text-center">
       <p class="text-sm text-ink-muted">{{ t('Scan the QR Code or enter the secret in your authenticator app', { ns: 'settings' }) }}</p>
+      <QrCode :value="secret.otpauth_url" :label="t('QR Code', { ns: 'settings' })" />
       <a :href="secret.otpauth_url" class="text-accent hover:underline">{{ t('Open in authenticator app', { ns: 'settings' }) }}</a>
-      <code class="rounded-field bg-sunken px-3 py-2 text-sm break-all">{{ secret.base32_secret }}</code>
+      <code class="rounded-ctl bg-surface-sunken px-3 py-2 text-sm break-all">{{ secret.base32_secret }}</code>
       <AuButton variant="primary" block @click="totpStep = 'verify'">{{ t('Next', { ns: 'settings' }) }}</AuButton>
     </div>
     <div v-else class="flex flex-col items-center gap-4">
-      <OtpInput v-model="totpCode" :length="chosen.length" :label="t('Enter One-Time Password')" :disabled="totpBusy" :invalid="totpFailed" @complete="verifyTotp" />
+      <AuOtpInput v-model="totpCode" :length="chosen.length" :label="t('Enter One-Time Password')" autofocus :disabled="totpBusy" :invalid="totpFailed" @complete="verifyTotp" />
     </div>
   </AuDialog>
 
